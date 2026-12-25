@@ -12,7 +12,7 @@ html, body {
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
-  background-color: #0d0b24;
+  background-color: #16112e;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
   color: #fff;
 }
@@ -24,7 +24,6 @@ html, body {
   touch-action: none;
 }
 
-/* Sol üst rozet */
 #hud-badge {
   position: fixed;
   top: max(12px, env(safe-area-inset-top));
@@ -33,14 +32,14 @@ html, body {
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
-  background: rgba(13, 11, 36, 0.62);
+  background: rgba(18, 13, 42, 0.65);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 42, 133, 0.45);
   border-radius: 20px;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.7px;
   pointer-events: none;
   z-index: 10;
 }
@@ -53,18 +52,17 @@ html, body {
   box-shadow: 0 0 8px #ff2a85;
 }
 
-/* Alt kontrol ipucu */
 #touch-hint {
   position: fixed;
   bottom: max(14px, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   padding: 6px 14px;
-  background: rgba(13, 11, 36, 0.58);
+  background: rgba(18, 13, 42, 0.62);
   border: 1px solid rgba(0, 240, 255, 0.35);
   border-radius: 16px;
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.9);
   white-space: nowrap;
   pointer-events: none;
   transition: opacity 0.6s ease;
@@ -75,7 +73,6 @@ html, body {
   opacity: 0;
 }
 
-/* Debug & FPS Paneli */
 #debug-wrapper {
   position: fixed;
   top: max(12px, env(safe-area-inset-top));
@@ -89,7 +86,7 @@ html, body {
 
 #debug-toggle {
   padding: 6px 11px;
-  background: rgba(13, 11, 36, 0.78);
+  background: rgba(18, 13, 42, 0.8);
   color: #00f0ff;
   border: 1px solid rgba(0, 240, 255, 0.5);
   border-radius: 8px;
@@ -100,13 +97,13 @@ html, body {
 }
 
 #debug-panel {
-  width: min(290px, 78vw);
-  max-height: 68vh;
+  width: min(300px, 82vw);
+  max-height: 72vh;
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 10px;
-  background: rgba(10, 8, 26, 0.88);
+  background: rgba(12, 9, 30, 0.9);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -127,19 +124,23 @@ html, body {
 }
 
 .debug-cam-btns {
-  display: flex;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
 }
 
 .debug-cam-btns button {
-  flex: 1;
-  padding: 5px 4px;
+  padding: 6px 4px;
   background: rgba(255, 42, 133, 0.22);
   color: #fff;
   border: 1px solid rgba(255, 42, 133, 0.5);
   border-radius: 6px;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.debug-cam-btns button:active {
+  background: rgba(0, 240, 255, 0.35);
 }
 
 .debug-logs-header {
@@ -159,7 +160,7 @@ html, body {
 }
 
 #debug-logs {
-  max-height: 130px;
+  max-height: 115px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
