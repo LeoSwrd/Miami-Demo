@@ -13,7 +13,7 @@ export class DebugPanel {
 
     this._bindUI(onCameraPreset);
     this._hookErrors();
-    this.log('Sistem başlatıldı (Faz 1.1)', 'info');
+    this.log('Miami Open World (Faz 1.2) başlatıldı', 'info');
   }
 
   _bindUI(onCameraPreset) {
@@ -63,7 +63,6 @@ export class DebugPanel {
     item.textContent = `[${time}] ${message}`;
     this.logsEl.prepend(item);
 
-    // En fazla 30 log tut (bellek dostu)
     while (this.logsEl.children.length > 30) {
       this.logsEl.removeChild(this.logsEl.lastChild);
     }
@@ -74,7 +73,7 @@ export class DebugPanel {
     }
   }
 
-  update(renderer, camera) {
+  update(renderer, camera, streamSummary = '') {
     this.frames++;
     const now = performance.now();
     const delta = now - this.lastTime;
@@ -91,9 +90,9 @@ export class DebugPanel {
         const info = renderer.info.render;
         const p = camera.position;
         this.statsEl.innerHTML =
-          `FPS: <b>${this.fps}</b> | DPR: ${renderer.getPixelRatio().toFixed(1)}<br>` +
-          `Draw Calls: <b>${info.calls}</b> | Üçgen: <b>${(info.triangles / 1000).toFixed(1)}K</b><br>` +
-          `Kamera: X:${p.x.toFixed(1)} Y:${p.y.toFixed(1)} Z:${p.z.toFixed(1)}`;
+          `FPS: <b>${this.fps}</b> | Draw Calls: <b>${info.calls}</b> | Üçgen: <b>${(info.triangles / 1000).toFixed(1)}K</b><br>` +
+          `LOD Akış: <b>${streamSummary}</b><br>` +
+          `Konum: X:${p.x.toFixed(0)} Y:${p.y.toFixed(0)} Z:${p.z.toFixed(0)}`;
       }
     }
   }
