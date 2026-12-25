@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Miami Open World — Faz 1.1</title>
+  <link rel="stylesheet" href="./css/style.css" />
+
+  <!-- Three.js ES Modules Import Map (Capacitor & Safari uyumlu) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Sol Üst Proje Bilgisi -->
+  <div id="hud-badge">
+    <span class="badge-dot"></span>
+    <span>MIAMI COAST • FAZ 1.1</span>
+  </div>
+
+  <!-- Alt Dokunmatik İpucu -->
+  <div id="touch-hint">1 Parmak: Döndür • 2 Parmak: Yakınlaştır &amp; Kaydır</div>
+
+  <!-- Sağ Üst Debug & FPS Paneli -->
+  <div id="debug-wrapper">
+    <button id="debug-toggle" type="button">DBG | -- FPS</button>
+    <div id="debug-panel" class="hidden">
+      <div class="debug-stats" id="debug-stats">Yükleniyor...</div>
+      <div class="debug-cam-btns">
+        <button type="button" data-cam="default">Sahil</button>
+        <button type="button" data-cam="street">Cadde</button>
+        <button type="button" data-cam="aerial">Kuş Bakışı</button>
+      </div>
+      <div class="debug-logs-header">
+        <span>Konsol / Hatalar</span>
+        <button id="debug-clear" type="button">Temizle</button>
+      </div>
+      <div id="debug-logs"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
